@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>🔍 鞋子搜尋引擎 🔍</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="main-container">
+        <div class="search-box-wrapper">
+            <h1>🔍 鞋子搜尋引擎 🔍</h1>
+
+            <form action="/search" method="get">
+                <input type="text" name="keyword" placeholder="請輸入搜尋內容 (目前僅限: 鞋子)" th:value="${keyword}">
+                <button type="submit">Search!</button>
+            </form>
+            
+            <div th:if="${results != null}" class="results-container">
+                <div th:each="item : ${results}" class="result-item">
+                    <a th:href="${item.link}" th:text="${item.title}" target="_blank" class="result-title"></a>
+                    <p th:text="${item.link}" class="result-url"></p>
+                </div>
+            </div>
+            
+            <div th:if="${keyword != null and results.isEmpty() and !keyword.equalsIgnoreCase('鞋子')}">
+                <p class="no-result">沒有找到結果。 (你輸入的 '<span th:text="${keyword}"></span>' 不是 '鞋子')</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
